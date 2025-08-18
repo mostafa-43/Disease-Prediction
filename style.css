@@ -1,0 +1,54 @@
+body {
+
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+}
+
+.form-control {
+  border-radius: 2rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.btn-orange {
+  background-color: #ff5b2e;
+  color: white;
+  border-radius: 2rem;
+  padding: 0.75rem;
+  font-weight: bold;
+}
+
+#loginBtn:hover {
+  background-color: #b8340f;
+  color: #fff;
+}
+
+#registerBtn:hover {
+  background-color: #b8340f;
+  color: #fff;
+}
+
+.form-icon {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group input {
+  padding-left: 2.5rem;
+}
+
+.small-text {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.option-btn {
+  margin: 5px;
+}
+

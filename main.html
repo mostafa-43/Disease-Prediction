@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <link href="bootstrap-5.2.3-dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-dark">
+  <!-- Navbar-style toggle for small screens -->
+  <div class="navbar navbar-expand-lg shadow-sm ">
+    <div class="d-lg-none mb-3 bg-light w-100">
+      <button class="navbar-toggler d-flex justify-content-end " type="button" data-bs-toggle="collapse"
+        data-bs-target="#tabMenuCollapse">
+        <span class="navbar-toggler-icon "></span>
+      </button>
+      <div class="collapse navbar-collapse mt-2" id="tabMenuCollapse">
+        <ul class="list-group align-items-start"">
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#symptomsTab">🩺 Symptoms</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#resultsTabSymptoms">📄 Result Symptoms</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#TabHeart">❤️ Heart</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#resultsTabHeart">📄 Result Heart</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#InfoTab">ℹ️ Info</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regular Tabs for medium+ screens -->
+    <ul class="nav nav-tabs d-none d-lg-flex bg-warning" id="tabs">
+    <li class="nav-item">
+      <a class="nav-link active" data-bs-toggle="tab" href="#symptomsTab">🩺 Symptoms</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="tab" href="#resultsTabSymptoms">📄 Result Symptoms</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="tab" href="#TabHeart">❤️ Heart</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="tab" href="#resultsTabHeart">📄 Result Heart</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="tab" href="#InfoTab">ℹ️ Info</a>
+    </li>
+  </ul>
+  <!-- _______________symptomsTab______________________ -->
+  <div class="tab-content mt-3 ">
+    <div class="tab-pane fade show active p-3" id="symptomsTab">
+      <div class="container bg-white p-4 rounded shadow">
+        <h3 class="mb-4">🩺 Select 5 Symptoms</h3>
+        <div id="symptomList" class="row"></div>
+        <div class="mt-4 text-end">
+          <button id="saveSymptoms" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+    <!-- ____________resultsTabSymptoms____________________ -->
+    <div class="tab-pane fade p-3" id="resultsTabSymptoms">
+      <div class="card shadow-sm p-3 mb-4 text-start border border-primary rounded">
+        <div class="card-body">
+          <h1 class="card-title text-center text-primary fw-bold mb-3">🩺 Result Symptoms 🩺</h1>
+          <p class="card-text text-danger text-center" id="resultSymptoms">Result is loading...</p>
+        </div>
+      </div>
+      <div onclick="location.reload();"
+        class="btn btn-outline-primary d-flex justify-content-center align-items-center">Refresh
+      </div>
+    </div>
+    <!-- ________________TabHeart_________________ -->
+    <div class="tab-pane fade p-3" id="TabHeart">
+      <div class="container bg-white p-4 rounded shadow">
+        <h3 class="mb-4 text-primary text-center fw-bold">💓 Heart Disease</h3>
+        <form id="heartForm">
+          <div class="row g-3">
+            <!-- !1. Age -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Age</label>
+              <input type="number" class="form-control" id="age" min="1" max="120" required>
+            </div>
+
+            <!-- !2. Gender -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Gender</label>
+              <select class="form-select" id="gender" required>
+                <option selected disabled value="">Choose...</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+
+            <!-- !3. Chest Pain Type -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Chest Pain Type</label>
+              <select class="form-select" id="chestPain" required>
+                <option selected disabled value="">Choose...</option>
+                <option value="typical angina">Typical Angina</option>
+                <option value="atypical angina">Atypical Angina</option>
+                <option value="non angina pain">Non-Anginal Pain</option>
+                <option value="asymptomatic">Asymptomatic</option>
+              </select>
+            </div>
+
+            <!-- !4. Resting Blood Pressure -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Resting Blood Pressure Value between 80 : 220</label>
+              <input type="number" class="form-control" id="restBP" min="80" max="220" required>
+            </div>
+
+            <!-- !5. Cholestrol -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Cholestrol Value between 100 : 400</label>
+              <input type="number" class="form-control" id="cholesterol" min="100" max="400" required>
+            </div>
+
+            <!-- !6. Fasting Blood Sugar -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Fasting Blood Sugar</label>
+              <select class="form-select" id="fastingSugar" required>
+                <option selected disabled value="">Choose...</option>
+                <option value="lower than 120 mg/ml">lower than 120 mg/ml</option>
+                <option value="greater than 120 mg/ml">greater than 120 mg/ml</option>
+              </select>
+            </div>
+
+            <!-- !7. Rest ECG -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Rest ECG</label>
+              <select class="form-select" id="restECG" required>
+                <option selected disabled value="">Choose...</option>
+                <option value="normal">Normal</option>
+                <option value="ST-T Wave abnormality">ST-T Wave Abnormality</option>
+                <option value="left ventricular hypertrophy">Left Ventricular Hypertrophy</option>
+              </select>
+            </div>
+
+            <!-- !8. Max Heart Rate -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Max Heart Rate Value between 100:200</label>
+              <input type="number" class="form-control" id="heartRate" min="100" max="200" required>
+            </div>
+
+            <!-- 9. Exercise Induced Angina -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Exercise Induced Angina</label>
+              <select class="form-select" id="angina" required>
+                <option selected disabled value="">Choose...</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select>
+            </div>
+
+            <!-- !10. ST Depression -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">ST Depression Value between 0:4</label>
+              <input type="number" step="0.1" class="form-control" id="stDepression" min="0" max="4" required>
+            </div>
+
+            <!-- !11. ST Slope -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">ST Slope</label>
+              <select class="form-select" id="stSlope" required>
+                <option selected disabled value="">Choose...</option>
+                <option value="upsloping">Upsloping</option>
+                <option value="flat">Flat</option>
+                <option value="down sloping">Down Sloping</option>
+              </select>
+            </div>
+
+            <!-- !12. Number of Major Vessels -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Number of Major Vessels</label>
+              <select class="form-select" id="numMajorVessels" required>
+                <option selected disabled value="">Choose...</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+
+            <!-- !13. Thalassemia -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <label class="form-label">Thalassemia</label>
+              <select class="form-select" id="thalassemia" required>
+                <option selected disabled value="">Choose...</option>
+                <option value="normal">Normal</option>
+                <option value="fixed defect">Fixed Defect</option>
+                <option value="reversible defect">Reversible Defect</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button id="saveHeart" type="button" class="btn btn-success px-5">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- _____________resultsTabHeart____________________ -->
+    <div class="tab-pane fade p-3" id="resultsTabHeart">
+      <div class="card shadow-sm p-3 mb-4 text-start border border-primary rounded">
+        <div class="card-body">
+          <h1 class="card-title text-center text-primary fw-bold mb-3">💓 Result Heart 💓</h1>
+          <p class="card-text text-danger text-center" id="resultsHeart">Result is loading....</p>
+        </div>
+      </div>
+      <div onclick="location.reload();"
+        class="btn btn-outline-primary d-flex justify-content-center align-items-center">Refresh
+      </div>
+    </div>
+<!-- _____________________________________________________ -->
+ <div class="tab-pane fade p-3" id="InfoTab">
+      <div class="card shadow-sm p-3 mb-4 text-start border border-primary rounded">
+        <div class="card-body">
+          <h1 class="card-title text-center text-primary fw-bold mb-3">ℹ️ Info ℹ️</h1>
+          <p class="card-text text-danger text-center" id="Info">Info is loading....</p>
+        </div>
+      </div>
+      <div onclick="location.href = 'index.html';"
+        class="btn btn-outline-primary d-flex justify-content-center align-items-center">Log Out ➡️
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- Modal -->
+  <div class="modal fade" id="alertModal" tabindex="-1">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center" id="modalMessage"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Bootstrap Modal -->
+  <div class="modal fade" id="customAlert" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-body">
+          <p id="customAlertMessage" class="mb-3"></p>
+          <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script type="module" src="firebase-home.js"></script>
+  <script src="bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
